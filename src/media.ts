@@ -11,6 +11,10 @@ const cloud89Modules = import.meta.glob(
   "./assets/projects/cloud89/*.{png,jpg,jpeg,webp,gif}",
   { eager: true, query: "?url", import: "default" },
 );
+const opsModules = import.meta.glob(
+  "./assets/projects/ops/*.webp",
+  { eager: true, query: "?url", import: "default" },
+);
 const masModules = import.meta.glob(
   "./assets/projects/mas/*.{png,jpg,jpeg,webp,gif}",
   { eager: true, query: "?url", import: "default" },
@@ -30,6 +34,13 @@ const dramaModules = import.meta.glob(
 
 /** Add any number of screenshots per project. Paths are relative to public/. */
 export const projectMedia: Record<string, ProjectImage[]> = {
+  ops: projectImagesFromGlob(opsModules, "projects/ops", "设备运维平台", {
+    "01-devices.webp": "设备资产与在线状态 · 本地演示",
+    "02-mappings.webp": "按需端口映射与临时会话 · 本地演示",
+    "03-scripts.webp": "远程执行与部署任务 · 本地演示",
+    "04-packages.webp": "软件包仓库与发布管理 · 本地演示",
+    "05-monitor.webp": "主机资源实时监控 · 本地演示",
+  }),
   cloud89: projectImagesFromGlob(
     cloud89Modules,
     "projects/cloud89",

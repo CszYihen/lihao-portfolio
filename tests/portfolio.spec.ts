@@ -3,6 +3,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 
 const email = "lihao_0216@sina.com";
 const projectCases = [
+  { id: "ops", title: "设备运维平台", images: 5 },
   { id: "cloud89", title: "船舶管理云平台", images: 5 },
   { id: "llm", title: "大模型复检云平台", images: 6 },
   { id: "mas", title: "MAS 船端告警系统", images: 6 },
