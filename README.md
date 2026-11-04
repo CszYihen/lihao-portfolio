@@ -17,7 +17,7 @@ npm run dev
 ## 功能
 
 - 展示求职方向、联系方式、教育背景、专业技能和实习经历。
-- 五个项目按简历条目呈现，直接阅读技术要点，原地展开更多实现细节。
+- 六个项目按简历条目呈现，直接阅读技术要点，原地展开更多实现细节。
 - 项目可按全部、实习、个人分类查看。
 - 项目图集采用图片堆叠式轮播，仅展示界面截图，支持箭头、键盘、手机横向滑动和全屏查看。
 - 图集接近视口后才加载，每个项目最多挂载当前图及后两张；桌面端仅在图集可见、页面激活且未悬停时自动切换，手机端采用手动浏览。
@@ -25,7 +25,7 @@ npm run dev
 - 阅读进度、章节进入、目录高亮、技术细节展开、图集切换等动效；纸张式正文与细网格背景随四个简历模块缓慢过渡配色。
 - 可关闭动效，遵循系统减少动态效果设置。
 - 邮箱复制、邮件/电话/GitHub 链接、同步版 PDF 下载。
-- 侧栏下载单独制作的两页 A4 PDF：明确企业与个人项目，包含项目场景、技术难点及在线简历链接。
+- 侧栏下载单独制作的三页 A4 PDF：明确企业与个人项目，包含项目场景、技术难点及在线简历链接。
 
 ## 添加项目截图
 
@@ -62,7 +62,7 @@ cloud89: projectImagesFromGlob(cloud89Modules, "projects/cloud89", "船舶管理
 | `src/media.ts`             | 项目截图自动发现与可选标题             |
 | `src/loadProjectImages.ts` | 扫描项目图片模块的工具函数             |
 | `src/styles.css`           | 布局、配色、响应式、动效、打印排版     |
-| `public/resume-lihao.pdf`  | 独立排版的两页 A4 投递简历        |
+| `public/resume-lihao.pdf`  | 独立排版的三页 A4 投递简历        |
 | `scripts/generate_resume_pdf.py` | 使用 ReportLab 重现网页侧栏、纸张与卡片布局 |
 | `scripts/resume_content.json` | PDF 的项目简介和技术要点 |
 | `docs/CONTENT_SOURCES.md`  | 简历信息与项目源码依据                 |
@@ -77,7 +77,7 @@ npm run build
 npm run preview
 ```
 
-PDF 项目文案维护在 `scripts/resume_content.json`，排版维护在 `scripts/generate_resume_pdf.py`。两页 A4 沿用网页的深绿侧栏、纸张底色、概述与教育卡片、项目标签及荣誉分区。首次运行需 Python 3.9+、微软雅黑和 `python -m pip install "reportlab<5"`。修改 PDF 后先运行 `npm run pdf`，再构建网站，把更新后的 `public/resume-lihao.pdf` 一起提交。PDF 中的项目标题和页脚链接可打开在线简历。
+PDF 项目文案维护在 `scripts/resume_content.json`，排版维护在 `scripts/generate_resume_pdf.py`。三页 A4 沿用网页的深绿侧栏、纸张底色、概述与教育卡片、项目标签及荣誉分区。首次运行需 Python 3.9+、微软雅黑和 `python -m pip install "reportlab<5"`。修改 PDF 后先运行 `npm run pdf`，再构建网站，把更新后的 `public/resume-lihao.pdf` 一起提交。PDF 中的项目标题和页脚链接可打开在线简历。
 
 线上地址：[https://cszyihen.github.io/lihao-portfolio/](https://cszyihen.github.io/lihao-portfolio/)。配置支持 GitHub Pages 子目录部署。
 

@@ -92,7 +92,7 @@ def page_base(c,page):
     rule(c,L,43,R)
     text(c,L,31,'在线简历  cszyihen.github.io/lihao-portfolio/',6,MUTED)
     c.linkURL(ONLINE,(L,26,R-25,40),relative=0)
-    right(c,R,31,f'{page} / 2',6,MUTED)
+    right(c,R,31,f'{page} / 3',6,MUTED)
 
 def project(c,y,p):
     personal=p['title'].startswith('Yihen');accent='#756586' if personal else GREEN
@@ -111,7 +111,7 @@ def project(c,y,p):
     badge='个人项目' if personal else '企业项目'
     box(c,R-42,y-18,42,12,'#F3F0F8' if personal else PANEL,LINE,3)
     text(c,R-37,y-14,badge,6.3,accent,True)
-    pid='drama' if personal else {'船舶管理云平台':'cloud89','MAS 船端告警系统':'mas','大模型复检云平台':'llm','无感考勤':'attendance'}[p['title']]
+    pid='drama' if personal else {'设备运维平台':'ops','船舶管理云平台':'cloud89','MAS 船端告警系统':'mas','大模型复检云平台':'llm','无感考勤':'attendance'}[p['title']]
     c.linkURL(ONLINE+'#project-'+pid,(L+25,y-3,R-80,y+12),relative=0)
     y-=27
     x=L
@@ -120,13 +120,13 @@ def project(c,y,p):
         if x+width>R:y-=14;x=L
         box(c,x,y-3,width,12,PANEL,LINE,2);text(c,x+5,y,tag,6.4,BODY);x+=width+4
     y-=17
-    y=para(c,L,y,p['summary'],CW,7.7,10.2)
+    y=para(c,L,y,p['summary'],CW,8.6,12.5)
     y-=2
     text(c,L,y,'项目技术要点',7.3,GREEN,True);y-=12
     for title,detail in p['bullets']:
         c.setFillColor(col(accent));c.circle(L+2,y+2.2,1.2,fill=1,stroke=0)
-        text(c,L+9,y,title,7.6,INK,True);y-=9.5
-        y=para(c,L+9,y,detail,CW-9,7.5,10);y-=2
+        text(c,L+9,y,title,8.6,INK,True);y-=12
+        y=para(c,L+9,y,detail,CW-9,8.5,12.3);y-=4
     rule(c,L,y+6,R)
     return y-8
 
@@ -137,7 +137,7 @@ def overview(c):
     rule(c,L,757,R)
     y=heading(c,742,'01','专业概述','PROFILE')
     signal_w=(CW-10)/3
-    for i,(cap,title,sub) in enumerate([('学术成果','IJCAI · CCF-A','第一作者 · CCF-A 会议论文'),('实习方向','Java 后端开发','逐电科技 · 企业项目实践'),('项目重心','物联 · 告警 · AI','5 项项目 · 设备到岸基协同')]):
+    for i,(cap,title,sub) in enumerate([('学术成果','IJCAI · CCF-A','第一作者 · CCF-A 会议论文'),('实习方向','Java 后端开发','逐电科技 · 企业项目实践'),('项目重心','物联 · 告警 · AI','6 项项目 · 设备与运维协同')]):
         x=L+i*(signal_w+5);box(c,x,y-33,signal_w,34,PANEL,LINE,5)
         box(c,x+7,y-22,14,14,'#E6F0DD',LINE,3)
         text(c,x+11,y-18,str(i+1),6.3,GREEN,True)
@@ -147,7 +147,7 @@ def overview(c):
     box(c,L,y-94,left_w,94,WHITE,LINE,5)
     para(c,L+9,y-14,'计算机技术硕士在读，聚焦 Java 后端与企业级物联网系统，具备设备接入、业务处理到 AI 研判的项目实践。',left_w-18,7.1,11,INK,True)
     text(c,L+9,y-43,'重点企业项目',6.3,MUTED,True)
-    for i,t in enumerate(['船舶管理云平台','大模型复检云平台','MAS 船端告警']):
+    for i,t in enumerate(['设备运维平台','船舶管理云平台','大模型复检云平台']):
         x=L+9+i*67;box(c,x,y-62,63,14,PANEL,LINE,3);text(c,x+4,y-57,t,5.6,GREEN,True)
     text(c,L+9,y-74,'核心实践',6.3,MUTED,True)
     text(c,L+9,y-88,'协议接入 · 异步编排 · 告警闭环 · 模型接入',6.5,BODY)
@@ -166,7 +166,7 @@ def overview(c):
     box(c,L,y-52,CW,52,'#F0F5E9',LINE,5)
     text(c,L+10,y-13,'广州逐电科技有限公司',8.6,INK,True);right(c,R-10,y-13,'2026.04 - 至今',6.5)
     text(c,L+10,y-26,'Java 后端开发实习',6.7,GREEN,True)
-    para(c,L+10,y-38,'开发船舶管理云平台与 MAS 船端告警系统，打通设备接入、告警留证和岸基上报；参与大模型复检与工地无感考勤，负责核心后端链路。',CW-20,6.8,10)
+    para(c,L+10,y-38,'开发船舶云平台与 MAS 告警系统，参与大模型复检及工地考勤；新增设备运维平台，实现按需穿透、远程脚本部署与主机监控。',CW-20,6.8,10)
     return heading(c,y-66,'03','项目经历','PROJECTS')
 
 def honors(c,y):
@@ -194,15 +194,22 @@ def build():
     c=canvas.Canvas(str(OUTPUT),pagesize=A4,pageCompression=1)
     c.setTitle('李豪 - Java 后端开发实习简历');c.setAuthor('李豪')
     page_base(c,1);y=overview(c)
-    for p in projects[:2]:y=project(c,y,p)
+    y=project(c,y,projects[0])
     print(f'Page 1 end: {y:.1f}')
     if y<46:raise RuntimeError('Page 1 overflow')
     c.showPage();page_base(c,2)
     text(c,L,802,'Java 后端开发实习 · 李豪',7.3,MUTED);rule(c,L,793,R)
     y=heading(c,780,'03','项目经历','PROJECTS / CONTINUED')
-    for p in projects[2:]:y=project(c,y,p)
-    y=honors(c,y+1);print(f'Page 2 end: {y:.1f}')
+    for p in projects[1:4]:y=project(c,y,p)
+    print(f'Page 2 end: {y:.1f}')
     if y<51:raise RuntimeError('Page 2 overflow')
+    c.showPage();page_base(c,3)
+    text(c,L,802,'Java 后端开发实习 · 李豪',7.3,MUTED);rule(c,L,793,R)
+    y=heading(c,780,'03','项目经历','PROJECTS / CONTINUED')
+    for p in projects[4:]:y=project(c,y,p)
+    y=honors(c,y+1)
+    print(f'Page 3 end: {y:.1f}')
+    if y<51:raise RuntimeError('Page 3 overflow')
     c.save();print(f'Generated {OUTPUT}')
 
 if __name__=='__main__':build()

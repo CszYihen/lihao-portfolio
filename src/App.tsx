@@ -152,6 +152,7 @@ function emphasize(text: string) {
 }
 
 const projectSummaryTerms: Record<string, string[]> = {
+  ops: ["Spring Boot / Netty", "Go Agent", "MQTT/TLS", "按需数据隧道", "会话代数隔离", "持久任务结果补报"],
   cloud89: [
     "岸基船舶管理平台",
     "实时位置",
@@ -1102,7 +1103,7 @@ export default function App() {
                         icon={<Server size={15} />}
                         label="项目重心"
                         title="物联 · 告警 · AI"
-                        description="5 项项目 · 设备到岸基协同"
+                        description={`${projects.length} 项项目 · 设备与运维协同`}
                       />
                     </ul>
                   </Reveal>
@@ -1485,7 +1486,8 @@ export default function App() {
                           历史视频回放、区域围栏及定位异常告警；在复检云平台落地{" "}
                           <mark className="focus-mark">自动化大模型复检</mark>与
                           人工审核。另参与工地无感考勤，完成人脸自动打卡、
-                          陌生人标记、非法进入告警及人员同步。
+                          陌生人标记、非法进入告警及人员同步。新增设备运维平台，
+                          实现按需内网穿透、远程脚本部署与设备监控。
                         </p>
                         <div className="internship-project-links">
                           {projects

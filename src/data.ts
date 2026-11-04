@@ -122,8 +122,29 @@ export const profile = {
 /** Wrap key terms with [[...]] for UI emphasis in project feature details. */
 export const projects: Project[] = [
   {
-    id: "cloud89",
+    id: "ops",
     number: "01",
+    period: { start: "2026.10", end: "至今", label: "2026年10月至今" },
+    title: "设备运维平台",
+    english: "DEVICE OPERATIONS PLATFORM",
+    category: "company",
+    theme: "lime",
+    summary:
+      "面向分散部署的 Linux / ARM64 边缘设备，建设集远程访问、软件仓库、脚本执行与主机监控于一体的运维平台，减少现场接线和逐台维护。采用 Spring Boot / Netty 服务端与 Go Agent，MQTT/TLS 维持轻量控制连接，访客到达时才建立按需数据隧道，支持设备 Web 页面和 SSH 访问。实现临时端口租用与回收、会话代数隔离、可续传文件下发及持久任务结果补报，并复用心跳采集 CPU、内存与存储指标。系统持续迭代中，主机监控已编码，实板部署联调待验收。",
+    purpose: "为企业远程维护边缘设备，打通内网设备访问、脚本与软件下发、执行反馈及主机资源查看。",
+    tags: ["Spring Boot / Netty", "Go Agent", "MQTT / TLS", "Redis"],
+    features: [
+      { title: "控制与数据分离的按需穿透", detail: "Agent 仅常驻 MQTT/TLS 控制连接，访问到达后再建立 TLS 数据隧道；支持域名反代与 IP+端口访问，通过[[临时端口池]]和会话 TTL 回收资源，HTTP keep-alive 复用已配对隧道。" },
+      { title: "会话隔离与转发背压", detail: "使用[[epoch + seq]]隔离重连后的旧会话与乱序心跳，以 Redis TTL 维护在线租约；数据连接校验设备、代数与单次配对令牌，CAS 限制活跃连接，配合 Netty[[背压]]及超时清理控制积压。" },
+      { title: "文件续传与任务恢复", detail: "MQTT 调度脚本 / ZIP，文件通过独立 TLS 通道按需下载，以短时票据鉴权、前缀校验与[[SHA-256]]校验保障续传完整性；Agent 持久化断点、任务与待报结果，启动许可限制恢复重跑次数，终态只补报结果。" },
+      { title: "远程执行与覆盖部署", detail: "冻结任务文件及目标设备集合，支持离线等待、ZIP 入口选择和指定目录覆盖；全部文件放置成功后执行，进程组超时 / 取消与有界日志控制执行生命周期，业务 ACK 区别于 MQTT PUBACK，避免将消息送达误判为任务完成。" },
+      { title: "心跳复用的主机监控", detail: "在既有心跳中上报 CPU、内存、存储和 Agent 版本，经有界异步队列与[[批量落库]]生成当前值和短趋势；写入时复核设备归属与会话代数，缺失指标保留为空而非伪造为零，实板联调待验收。" },
+    ],
+    flow: ["Go Agent", "MQTT 控制", "按需 TLS 隧道", "执行 / 监控"],
+  },
+  {
+    id: "cloud89",
+    number: "02",
     period: { start: "2026.08", end: "至今", label: "2026年8月至今" },
     title: "船舶管理云平台",
     english: "MARITIME INTELLIGENCE",
@@ -168,7 +189,7 @@ export const projects: Project[] = [
   },
   {
     id: "llm",
-    number: "02",
+    number: "03",
     period: { start: "2026.07", end: "2026.08", label: "2026年7月至8月" },
     title: "大模型复检云平台",
     english: "LLM REVIEW CLOUD",
@@ -207,7 +228,7 @@ export const projects: Project[] = [
   },
   {
     id: "mas",
-    number: "03",
+    number: "04",
     period: { start: "2026.05", end: "至今", label: "2026年5月至今" },
     title: "MAS 船端告警系统",
     english: "MARITIME ALARM SYSTEM",
@@ -257,7 +278,7 @@ export const projects: Project[] = [
   },
   {
     id: "attendance",
-    number: "04",
+    number: "05",
     period: { start: "2026.04", end: "2026.05", label: "2026年4月至5月" },
     title: "无感考勤",
     english: "SITE ATTENDANCE",
@@ -296,7 +317,7 @@ export const projects: Project[] = [
   },
   {
     id: "drama",
-    number: "05",
+    number: "06",
     period: { start: "2026.01", end: "2026.03", label: "2026年1月至3月" },
     title: "Yihen Drama",
     english: "AI SHORT DRAMA STUDIO",

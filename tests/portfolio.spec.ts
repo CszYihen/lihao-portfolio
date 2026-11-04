@@ -45,7 +45,7 @@ test.afterEach(() =>
   expect(runtimeErrors, "browser runtime errors").toEqual([]),
 );
 
-test("resume content, five projects and category filtering", async ({
+test("resume content, six projects and category filtering", async ({
   page,
 }) => {
   await page.goto("/");
@@ -155,8 +155,12 @@ test("resume content, five projects and category filtering", async ({
     "src",
     /ijcai-paper-first-page.*\.webp/,
   );
-  await expect(page.locator(".project-entry")).toHaveCount(5);
-  await expect(page.locator(".project-timeline-marker")).toHaveCount(5);
+  await expect(page.locator(".project-entry")).toHaveCount(6);
+  await expect(page.locator(".project-timeline-marker")).toHaveCount(6);
+  await expect(page.locator("#project-ops")).toContainText("设备运维平台");
+  await expect(page.locator("#project-ops")).toContainText("企业项目");
+  await expect(page.locator("#project-ops .project-timeline-marker")).toHaveAttribute("aria-label", "定位到设备运维平台，2026年10月至今");
+  await expect(page.locator("#project-ops")).toContainText("按需穿透");
   await expect(
     page.locator("#project-cloud89 .project-timeline-marker"),
   ).toHaveAttribute("aria-label", "定位到船舶管理云平台，2026年8月至今");
@@ -172,11 +176,11 @@ test("resume content, five projects and category filtering", async ({
   await expect(
     page.locator("#project-drama .project-timeline-marker"),
   ).toHaveAttribute("aria-label", "定位到Yihen Drama，2026年1月至3月");
-  await expect(page.locator(".project-entry").nth(3)).toHaveAttribute(
+  await expect(page.locator(".project-entry").nth(4)).toHaveAttribute(
     "id",
     "project-attendance",
   );
-  await expect(page.locator(".project-entry").nth(4)).toHaveAttribute(
+  await expect(page.locator(".project-entry").nth(5)).toHaveAttribute(
     "id",
     "project-drama",
   );
@@ -254,17 +258,17 @@ test("resume content, five projects and category filtering", async ({
     page.getByRole("status").filter({ hasText: "显示 1 个项目" }),
   ).toHaveCount(1);
   await filters.getByRole("button", { name: /^企业项目/ }).click();
-  await expect(page.locator(".project-entry")).toHaveCount(4);
+  await expect(page.locator(".project-entry")).toHaveCount(5);
   await expect(page.locator("#project-drama")).toHaveCount(0);
   await filters.getByRole("button", { name: /^全部/ }).click();
-  await expect(page.locator(".project-entry")).toHaveCount(5);
+  await expect(page.locator(".project-entry")).toHaveCount(6);
   // Company project links restore their target after personal-only filtering.
   await filters.getByRole("button", { name: /^个人项目/ }).click();
   await page
     .locator(".internship-project-links")
     .getByRole("link", { name: "MAS 船端告警系统" })
     .click();
-  await expect(page.locator(".project-entry")).toHaveCount(5);
+  await expect(page.locator(".project-entry")).toHaveCount(6);
   await expect(page).toHaveURL(/#project-mas$/);
   await expect(page.locator("#project-cloud89")).toContainText("独立开发");
   await expect(

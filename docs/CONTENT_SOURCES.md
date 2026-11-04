@@ -161,3 +161,13 @@
 | 本科教育 | 湖南理工大学，2020—2024 |
 
 教育起止年份按旧简历保留；2027 年为简历所列硕士阶段结束年份，不能表述为目前已经取得硕士学位。实习起止日期、到岗时间、求职状态及其他未明确的个人信息，不根据项目文件时间推断。
+
+
+## 设备运维平台（2026-11-04 补充）
+
+- 用户确认：广州逐电科技有限公司企业项目，2026 年 10 月至今。
+- 实现依据：`运维系统/backend/.../gateway/TunnelSessionManager.java`（单次配对令牌、CAS 并发名额、转发背压），`service/impl/AgentServiceImpl.java`（epoch/seq、在线租约），`gateway/ScriptFileGateway.java` 与 `client/agent/internal/agent/script.go`（TLS 续传、校验与任务结果恢复）。
+- `docs/phases/M5-远程执行与部署.md` 及 Go Agent 说明确认现有脚本/ZIP、指定目录覆盖能力；不宣称已实现版本化 OTA、灰度和回滚。
+- `MonitorMetricWriterImpl.java` 与 M6 文档确认心跳主机监控和批量指标写入已编码，真实板卡部署联调待验收；不表述为已实现阈值告警。
+- M7 运维工单等仍处于设计阶段，不写成已完成项目成果；不添加未验证的性能数字。
+- PDF 为保留完整项目描述与网页风格扩展为三页，并提高项目正文行距。
