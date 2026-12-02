@@ -4,6 +4,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 const email = "lihao_0216@sina.com";
 const projectCases = [
   { id: "ops", title: "设备运维平台", images: 5 },
+  { id: "algolab", title: "AlgoLab 算法训练平台", images: 3 },
   { id: "cloud89", title: "船舶管理云平台", images: 5 },
   { id: "llm", title: "大模型复检云平台", images: 6 },
   { id: "mas", title: "MAS 船端告警系统", images: 6 },
@@ -46,13 +47,13 @@ test.afterEach(() =>
   expect(runtimeErrors, "browser runtime errors").toEqual([]),
 );
 
-test("resume content, six projects and category filtering", async ({
+test("resume content, seven projects and category filtering", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("李豪");
   await expect(page.locator(".resume-document-header")).toContainText(
-    "Java 后端开发实习",
+    "Java 后端开发",
   );
   await expect(page.locator("#overview")).toContainText("船舶管理云平台");
   await expect(page.locator("#overview")).toContainText("企业项目");
@@ -156,12 +157,13 @@ test("resume content, six projects and category filtering", async ({
     "src",
     /ijcai-paper-first-page.*\.webp/,
   );
-  await expect(page.locator(".project-entry")).toHaveCount(6);
-  await expect(page.locator(".project-timeline-marker")).toHaveCount(6);
+  await expect(page.locator(".project-entry")).toHaveCount(7);
+  await expect(page.locator(".project-timeline-marker")).toHaveCount(7);
   await expect(page.locator("#project-ops")).toContainText("设备运维平台");
   await expect(page.locator("#project-ops")).toContainText("企业项目");
   await expect(page.locator("#project-ops .project-timeline-marker")).toHaveAttribute("aria-label", "定位到设备运维平台，2026年10月至今");
   await expect(page.locator("#project-ops")).toContainText("按需穿透");
+  await expect(page.locator("#project-ops")).toContainText("工单状态流转与 FAQ 沉淀");
   await expect(
     page.locator("#project-cloud89 .project-timeline-marker"),
   ).toHaveAttribute("aria-label", "定位到船舶管理云平台，2026年8月至今");
@@ -177,11 +179,11 @@ test("resume content, six projects and category filtering", async ({
   await expect(
     page.locator("#project-drama .project-timeline-marker"),
   ).toHaveAttribute("aria-label", "定位到Yihen Drama，2026年1月至3月");
-  await expect(page.locator(".project-entry").nth(4)).toHaveAttribute(
+  await expect(page.locator(".project-entry").nth(5)).toHaveAttribute(
     "id",
     "project-attendance",
   );
-  await expect(page.locator(".project-entry").nth(5)).toHaveAttribute(
+  await expect(page.locator(".project-entry").nth(6)).toHaveAttribute(
     "id",
     "project-drama",
   );
@@ -259,17 +261,17 @@ test("resume content, six projects and category filtering", async ({
     page.getByRole("status").filter({ hasText: "显示 1 个项目" }),
   ).toHaveCount(1);
   await filters.getByRole("button", { name: /^企业项目/ }).click();
-  await expect(page.locator(".project-entry")).toHaveCount(5);
+  await expect(page.locator(".project-entry")).toHaveCount(6);
   await expect(page.locator("#project-drama")).toHaveCount(0);
   await filters.getByRole("button", { name: /^全部/ }).click();
-  await expect(page.locator(".project-entry")).toHaveCount(6);
+  await expect(page.locator(".project-entry")).toHaveCount(7);
   // Company project links restore their target after personal-only filtering.
   await filters.getByRole("button", { name: /^个人项目/ }).click();
   await page
     .locator(".internship-project-links")
     .getByRole("link", { name: "MAS 船端告警系统" })
     .click();
-  await expect(page.locator(".project-entry")).toHaveCount(6);
+  await expect(page.locator(".project-entry")).toHaveCount(7);
   await expect(page).toHaveURL(/#project-mas$/);
   await expect(page.locator("#project-cloud89")).toContainText("独立开发");
   await expect(

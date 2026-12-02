@@ -76,7 +76,7 @@ const projectCover = (id: string) => {
 };
 const navigation = [
   { id: "overview", number: "01", title: "专业概述" },
-  { id: "experience", number: "02", title: "实习经历" },
+  { id: "experience", number: "02", title: "经历" },
   { id: "projects", number: "03", title: "项目经历" },
   { id: "honors", number: "04", title: "学术与荣誉" },
 ];
@@ -152,7 +152,8 @@ function emphasize(text: string) {
 }
 
 const projectSummaryTerms: Record<string, string[]> = {
-  ops: ["Spring Boot / Netty", "Go Agent", "MQTT/TLS", "按需数据隧道", "会话代数隔离", "持久任务结果补报"],
+  ops: ["Spring Boot / Netty", "Go Agent", "Web SSH", "Agent 自升级", "工单与常见问题", "JSONL 导出"],
+  algolab: ["数据集校验", "YOLO 训练与评估", "ONNX / RKNN", "独立心跳", "数据快照"],
   cloud89: [
     "岸基船舶管理平台",
     "实时位置",
@@ -910,7 +911,7 @@ export default function App() {
                   <dl className="profile-facts">
                     <div>
                       <dt>求职方向</dt>
-                      <dd>Java 后端开发实习</dd>
+                      <dd>Java 后端开发</dd>
                     </div>
                     <div>
                       <dt>当前学历</dt>
@@ -1050,7 +1051,7 @@ export default function App() {
                     </div>
                     <h2>
                       <TextGenerate
-                        text="Java 后端开发实习"
+                        text="Java 后端开发"
                         enabled={!!animated}
                         delay={120}
                       />
@@ -1095,7 +1096,7 @@ export default function App() {
                       />
                       <OverviewSignalCard
                         icon={<BriefcaseBusiness size={15} />}
-                        label="实习方向"
+                        label="方向"
                         title="Java 后端开发"
                         description="逐电科技 · 企业项目实践"
                       />
@@ -1431,7 +1432,7 @@ export default function App() {
                 <Reveal variant="scaleIn">
                   <SectionTitle
                     number="02"
-                    title="实习经历"
+                    title="经历"
                     english="EXPERIENCE"
                   />
                   <GlareCard enabled={!!animated} className="internship-glare">
@@ -1465,7 +1466,7 @@ export default function App() {
                               <ArrowUpRight size={14} />
                             </LinkPreview>
                           </h3>
-                          <span>企业实习</span>
+                          <span>企业</span>
                         </div>
                         <div className="internship-meta">
                           <p className="internship-role">
@@ -1487,7 +1488,8 @@ export default function App() {
                           <mark className="focus-mark">自动化大模型复检</mark>与
                           人工审核。另参与工地无感考勤，完成人脸自动打卡、
                           陌生人标记、非法进入告警及人员同步。新增设备运维平台，
-                          实现按需内网穿透、远程脚本部署与设备监控。
+                          实现远程部署、Agent 自升级、告警通知及工单管理。另参与 AlgoLab
+                          算法训练平台，串联数据集校验、YOLO 训练评估和模型导出。
                         </p>
                         <div className="internship-project-links">
                           {projects

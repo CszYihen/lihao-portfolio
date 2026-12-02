@@ -15,6 +15,10 @@ const opsModules = import.meta.glob(
   "./assets/projects/ops/*.webp",
   { eager: true, query: "?url", import: "default" },
 );
+const algoLabModules = import.meta.glob(
+  "./assets/projects/algolab/*.webp",
+  { eager: true, query: "?url", import: "default" },
+);
 const masModules = import.meta.glob(
   "./assets/projects/mas/*.{png,jpg,jpeg,webp,gif}",
   { eager: true, query: "?url", import: "default" },
@@ -34,6 +38,11 @@ const dramaModules = import.meta.glob(
 
 /** Add any number of screenshots per project. Paths are relative to public/. */
 export const projectMedia: Record<string, ProjectImage[]> = {
+  algolab: projectImagesFromGlob(algoLabModules, "projects/algolab", "AlgoLab", {
+    "01-training.webp": "训练概览 · 损失曲线与验证指标",
+    "02-queue.webp": "训练任务队列 · 进度与状态",
+    "03-prediction.webp": "模型试跑 · 图片与视频预测",
+  }),
   ops: projectImagesFromGlob(opsModules, "projects/ops", "设备运维平台", {
     "01-devices.webp": "设备资产与在线状态 · 本地演示",
     "02-mappings.webp": "按需端口映射与临时会话 · 本地演示",
